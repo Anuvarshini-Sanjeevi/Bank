@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank - Complete Dashboard</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+  <!-- LOGIN (no sidebar) -->
+  <div class="login-container active" id="loginPage">
+    <div class="login-card" id="loginCard">
+      <div class="login-header">
+        <i class="fas fa-university"></i>
+        <h1>Bank</h1>
+        <p>Secure Banking for Next Gen</p>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label><i class="fas fa-user"></i> Username (2 initials)</label>
+          <input type="text" id="username" placeholder="RA" maxlength="2" autocomplete="off" required>
+        </div>
+
+        <div class="form-group">
+          <label><i class="fas fa-lock"></i> PIN</label>
+          <input type="password" id="pin" placeholder="1234" maxlength="4" inputmode="numeric" required>
+        </div>
+
+        <button type="submit" class="btn-primary">
+          <span>Login</span>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+
+        <div class="error-message" id="loginError"></div>
+      </form>
+
+      <div class="demo-info">
+        <small>Demo: RA / 1234</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div class="app-container hidden" id="appContainer">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i class="fas fa-university"></i>
+          <h3>Fam Bank</h3>
+        </div>
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Close sidebar">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-page="dashboard">
+          <i class="fas fa-home"></i><span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-page="transfer">
+          <i class="fas fa-paper-plane"></i><span>Transfer</span>
+        </a>
+        <a href="#" class="nav-item" data-page="loans">
+          <i class="fas fa-hand-holding-usd"></i><span>Loans</span>
+        </a>
+        <a href="#" class="nav-item" data-page="transactions">
+          <i class="fas fa-list"></i><span>Transactions</span>
+        </a>
+        <a href="#" class="nav-item" data-page="profile">
+          <i class="fas fa-user-circle"></i><span>Profile</span>
+        </a>
+        <a href="#" class="nav-item logout" id="logoutBtn">
+          <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Overlay for mobile -->
+    <div class="sidebar-overlay hidden" id="sidebarOverlay"></div>
+
+    <!-- Main content -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Open sidebar">
+            <i class="fas fa-bars"></i>
+          </button>
+          <h1 class="page-title top-heading" id="pageTitle">Dashboard</h1>
+        </div>
+
+        <div class="topbar-right">
+          <div class="notification" title="Notifications">
+            <i class="fas fa-bell"></i>
+            <span class="badge" id="notifBadge">3</span>
+          </div>
+          <div class="user-info">
+            <span id="currentUser">RA</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard -->
+      <section class="page active" id="dashboard">
+        <div class="stats-grid">
+          <div class="stat-card primary">
+            <div class="stat-icon"><i class="fas fa-wallet"></i></div>
+            <div class="stat-info">
+              <h3>Current Balance</h3>
+              <div class="stat-value" id="balance">₹25,430</div>
+            </div>
+          </div>
+
+          <div class="stat-card secondary">
+            <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+            <div class="stat-info">
+              <h3>Monthly Income</h3>
+              <div class="stat-value green">₹45,000</div>
+            </div>
+          </div>
+
+          <div class="stat-card accent">
+            <div class="stat-icon"><i class="fas fa-shopping-cart"></i></div>
+            <div class="stat-info">
+              <h3>This Month Spend</h3>
+              <div class="stat-value red">₹8,570</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <button class="quick-btn primary" onclick="showPage('transfer')">
+            <i class="fas fa-paper-plane"></i><span>Quick Transfer</span>
+          </button>
+          <button class="quick-btn secondary" onclick="showPage('loans')">
+            <i class="fas fa-hand-holding-usd"></i><span>Request Loan</span>
+          </button>
+        </div>
+
+        <div class="recent-transactions">
+          <h3 class="section-heading">Recent Activity</h3>
+          <div class="activity-list" id="recentActivity"></div>
+        </div>
+      </section>
+
+      <!-- Transfer -->
+      <section class="page" id="transfer">
+        <div class="transfer-section">
+          <form id="transferForm" class="transfer-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label><i class="fas fa-user"></i> To Username</label>
+                <input type="text" id="toUsername" placeholder="JD" maxlength="2" required>
+                <small>Example: JD, SK</small>
+              </div>
+
+              <div class="form-group">
+                <label><i class="fas fa-rupee-sign"></i> Amount (₹)</label>
+                <input type="number" id="amount" min="10" max="50000" placeholder="1000" required>
+                <small>Min ₹10, Max ₹50,000</small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label><i class="fas fa-note-sticky"></i> Note</label>
+              <input type="text" id="note" placeholder="Groceries, Salary, etc.">
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn-secondary" id="cancelTransferBtn">Cancel</button>
+              <button type="submit" class="btn-primary">
+                Send Money <i class="fas fa-paper-plane"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Loans -->
+      <section class="page" id="loans">
+        <div class="loans-header">
+          <h3 class="top-heading">Available Loans</h3>
+          <p>Choose from our competitive loan options</p>
+        </div>
+
+        <div class="loan-options">
+          <div class="loan-card featured">
+            <div class="loan-badge">Popular</div>
+            <h4>Personal Loan</h4>
+            <div class="loan-amount">Up to ₹5,00,000</div>
+            <div class="loan-rate">9.99% p.a.</div>
+            <div class="loan-features">
+              <span>Instant approval</span>
+              <span>No collateral</span>
+            </div>
+            <button class="btn-primary loanApplyBtn">Apply Now</button>
+          </div>
+
+          <div class="loan-card">
+            <h4>Education Loan</h4>
+            <div class="loan-amount">Up to ₹20,00,000</div>
+            <div class="loan-rate">8.5% p.a.</div>
+            <div class="loan-features">
+              <span>Flexible repayment</span>
+              <span>Tax benefits</span>
+            </div>
+            <button class="btn-primary loanApplyBtn">Apply Now</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Transactions -->
+      <section class="page" id="transactions">
+        <div class="table-header">
+          <h3 class="top-heading">Transaction History</h3>
+
+          <div class="table-filters">
+            <select id="dateFilter">
+              <option value="7">Last 7 transactions</option>
+              <option value="30">Last 30 transactions</option>
+              <option value="all">All time</option>
+            </select>
+            <button class="btn-secondary" id="exportBtn" type="button">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table class="transactions-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>From/To</th>
+                <th>Amount</th>
+                <th>Balance</th>
+              </tr>
+            </thead>
+            <tbody id="transTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Profile -->
+      <section class="page" id="profile">
+        <div class="profile-header">
+          <div class="profile-avatar">
+            <i class="fas fa-user-circle"></i>
+          </div>
+          <div class="profile-info-main">
+            <h2 class="top-heading" id="profileNameHeading">R. A.</h2>
+            <p>Premium Account</p>
+          </div>
+        </div>
+
+        <div class="profile-grid">
+          <div class="profile-card">
+            <h4>Account Details</h4>
+            <div class="info-row">
+              <span>Account Number:</span>
+              <span id="profileAcc">XXXX-1234-5678</span>
+            </div>
+            <div class="info-row">
+              <span>IFSC Code:</span>
+              <span id="profileIfsc">FAMB0000123</span>
+            </div>
+            <div class="info-row">
+              <span>Account Type:</span>
+              <span id="profileType">Savings</span>
+            </div>
+          </div>
+
+          <div class="profile-card">
+            <h4>Security</h4>
+            <button class="btn-secondary" type="button" id="changePinBtn">Change PIN</button>
+            <button class="btn-secondary" type="button" id="enable2faBtn">Enable 2FA</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
